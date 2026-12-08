@@ -1,5 +1,5 @@
 
-name: Build Android APK
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -17,27 +17,24 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: |
-          mkdir android-project
-          unzip "حاسب_المعدل_الجزائري_مشروع_Android.zip" -d android-project
+        run: unzip "حاسب_المعدل_الجزائري_مشروع_Android.zip" -d android-project
 
       - name: Build APK
         run: gradle -p android-project assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Haseb-Al-Mo3adal-APK
+          name: My-APK
           path: android-project/app/build/outputs/apk/debug/app-debug.apk
-          
